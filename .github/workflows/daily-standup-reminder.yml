@@ -1,0 +1,15 @@
+name: Daily Scrum Stale Item Check
+on:
+  schedule:
+    - cron: '0 4 * * 1-5' # Runs every weekday at 9:30 AM IST
+  workflow_dispatch: # Allows you to trigger it manually anytime
+
+jobs:
+  standup-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post Daily Scrum Checklist
+        run: |
+          echo "Daily Standup Reminder (9:30 AM IST):"
+          echo "1. Check Sprint 1 Board for items in 'In Progress' > 2 days"
+          echo "2. Escalate any items tagged 'Blocker'"
