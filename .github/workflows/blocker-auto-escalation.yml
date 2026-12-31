@@ -1,0 +1,23 @@
+name: Auto-Escalate Sprint Blockers
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  issues: write
+
+jobs:
+  escalate-blocker:
+    if: contains(github.event.issue.labels.*.name, 'blocker')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post Scrum Master Escalation Protocol
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: "🚨 **IMPEDIMENT DETECTED — SCRUM MASTER ESCALATION PROTOCOL**\n\nThis item has been flagged as a **Blocker**. Please update the following before today's Daily Standup:\n- [ ] **Root Cause / Dependency:** What is blocking progress?\n- [ ] **External Team / Owner Needed:** Who can unblock this?\n- [ ] **Target Unblock SLA:** 24 hours"
+            })
