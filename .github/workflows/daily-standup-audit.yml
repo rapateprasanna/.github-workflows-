@@ -1,0 +1,16 @@
+name: Daily Scrum Standup Audit
+on:
+  schedule:
+    - cron: '0 4 * * 1-5' # 9:30 AM IST Monday-Friday
+  workflow_dispatch: # Manual run button
+
+jobs:
+  standup-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Daily Scrum Health Check
+        run: |
+          echo "=== DAILY SCRUM STANDUP DIGEST ($(date +'%Y-%m-%d')) ==="
+          echo "1. Review items in 'In Progress' for > 48 hours."
+          echo "2. Check all issues labeled 'blocker' for escalation."
+          echo "3. Verify Sprint Goal alignment before 10:00 AM standup."
